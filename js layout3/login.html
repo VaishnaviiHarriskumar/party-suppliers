@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Event</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #fff;
+            color: #333;
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 60px;
+            background: #fff;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e91e63;
+            font-family: "Brush Script MT", cursive;
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            margin: 0;
+            padding: 0;
+            font-size: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            font-weight: 700;
+            border-bottom: 2px solid #000;
+        }
+
+        /* Main login layout */
+        .login-container {
+            display: flex;
+            width: 100%;
+            height: 85vh;
+        }
+
+        .login-left {
+            flex: 1;
+            background: url('https://www.marthastewart.com/thmb/w6B6eOVtc7j_NTrTEXz0Riq-XCk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/black-white-ideas-katelyn-prisco-1218-2000-8a58c153e922417abb2843fed8feb792.jpeg') center/cover no-repeat;
+            position: relative;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .login-left::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .login-left-content {
+            position: relative;
+            z-index: 1;
+            max-width: 400px;
+        }
+
+        .login-left-content h1 {
+            font-size: 46px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .login-left-content p {
+            font-size: 18px;
+        }
+
+        .login-right {
+            flex: 1;
+            background-color: #555;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-box h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .login-box p {
+            font-size: 15px;
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+
+        .login-box input[type="email"],
+        .login-box input[type="password"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #888;
+            border-radius: 4px;
+            margin-bottom: 18px;
+            background: transparent;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .login-box input::placeholder {
+            color: #ccc;
+        }
+
+        .login-box .remember {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .login-box button {
+            width: 100%;
+            background-color: #fff;
+            color: #000;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-box button:hover {
+            background-color: #ddd;
+        }
+
+        .login-box .register {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .login-box .register a {
+            color: #a5c4ff;
+            text-decoration: none;
+        }
+
+        .login-box .register a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            .login-container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .login-left,
+            .login-right {
+                flex: none;
+                height: 400px;
+            }
+        }
+
+        .footer {
+            background: #eae7e7;
+            padding: 60px 80px 30px;
+            color: #111;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-left {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .footer-logo {
+            font-size: 30px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .logo-gradient {
+            color: #e91e63;
+            font-family: "Brush Script MT", cursive;
+            font-size: 32px;
+        }
+
+        .footer-left h4 {
+            font-size: 25px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .social-icons a {
+            color: #111;
+            font-size: 20px;
+            margin-right: 12px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #e91e63;
+        }
+
+        .footer-links {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-links h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links ul li {
+            font-size: 20px;
+            margin-bottom: 6px;
+            color: #333;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .footer-links ul li:hover {
+            color: #e91e63;
+        }
+
+        .footer-links p {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .live-chat-btn {
+            background: #fff;
+            border: 1px solid #000;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .live-chat-btn:hover {
+            background: #e91e63;
+            color: #fff;
+            border-color: #e91e63;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 25px;
+            color: #555;
+        }
+
+        .footer-bottom a {
+            color: #111;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-bottom a:hover {
+            color: #e91e63;
+        }
+
+        @media (max-width: 768px) {
+            .footer {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo"><span>One</span> Event</div>
+        <nav>
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="venue.html">Venue</a></li>
+                <li><a href="suppliers.html">Suppliers</a></li>
+                <li><a href="media.html">Media</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact us.html">Contact Us</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Login Section -->
+    <section class="login-container">
+        <div class="login-left">
+            <div class="login-left-content">
+                <h1>We bring<br>dream weddings<br>to life!</h1>
+                <p>Where Tranquility Meets Transformation.</p>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="login-box">
+                <h2>Login</h2>
+                <p>Welcome back, we are glad you’re feeling beautiful today.<br>Login to continue</p>
+
+                <input type="email" id="email" placeholder="Email">
+                <input type="password" id="password" placeholder="Password">
+
+                <div class="remember">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Remember me</label>
+                </div>
+                <a href="signup.html">
+                    <button onclick="login()">Login</button></a>
+
+                <div class="register">
+                    Already have an account? <a href="#">Register</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Left Section -->
+            <div class="footer-left">
+                <h2 class="footer-logo">
+                    <span class="logo-gradient">One</span> Event
+                </h2>
+                <h4>Social Media</h4>
+                <div class="social-icons">
+                    <img src="social-media-5995266_960_720.webp" width="120px" height="120px">
+                </div>
+            </div>
+
+            <!-- Middle Links -->
+            <div class="footer-links">
+                <div>
+                    <h4>Venues</h4>
+                    <ul>
+                        <li>Chennai</li>
+                        <li>Mumbai</li>
+                        <li>Dubai</li>
+                        <li>Delhi</li>
+                        <li>Madurai</li>
+                        <li>Kanniyakumari</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Suppliers</h4>
+                    <ul>
+                        <li>Photographers</li>
+                        <li>Decorators</li>
+                        <li>Venues Planner</li>
+                        <li>Choreographers</li>
+                        <li>Designers</li>
+                        <li>Makeup Artists</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li>About Us</li>
+                        <li>Careers</li>
+                        <li>Contact Us</li>
+                        <li>Privacy Policy</li>
+                        <li>Terms & Conditions</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Newsletter</h4>
+                    <p>Subscribe To Get Latest<br>Media Updates</p>
+                    <a href="live.html">
+                        <button class="live-chat-btn">Live Chat</button></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Line -->
+        <div class="footer-bottom">
+            <p>Made with love by <a href="#">thecreation.design</a></p>
+        </div>
+    </footer>
+    <script>
+        function login() {
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            if (!email || !password) {
+                alert("Please enter both email and password.");
+                return;
+            }
+
+            alert("Login successful! Welcome back 💫");
+        }
+    </script>
+</body>
+
+</html>

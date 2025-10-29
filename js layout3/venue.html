@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Event</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #fff;
+            color: #333;
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 60px;
+            background: #fff;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e91e63;
+            font-family: "Brush Script MT", cursive;
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            margin: 0;
+            padding: 0;
+            font-size: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            font-weight: 700;
+            border-bottom: 2px solid #000;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 70vh;
+            background: url('Party Suppleries/image 17 (1).png') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 20px;
+            border-radius: 10px;
+        }
+
+        select,
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        select {
+            background: #f8f8f8;
+            width: 200px;
+        }
+
+        button {
+            background: #bfbfbf;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            width: 140px;
+        }
+
+        button:hover {
+            background: #9c9c9c;
+        }
+
+
+
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .resort-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .card {
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .image-container {
+            position: relative;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .explore {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            color: white;
+            font-style: italic;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-content h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .stars {
+            color: black;
+            margin-top: 8px;
+            font-size: 16px;
+        }
+
+        .stars span {
+            color: black;
+            font-weight: bold;
+        }
+
+        .guests {
+            margin-top: 5px;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .contact-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            background: #f3f3f3;
+            padding: 40px;
+            border: 1px solid #ccc;
+            margin: 40px;
+        }
+
+        .contact-section img {
+            width: 350px;
+            height: 350px;
+            border-radius: 6px;
+        }
+
+        .contact-text h2 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .contact-text p {
+            font-size: 25px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .contact-text button {
+            background: #ccc;
+            border: none;
+            padding: 12px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-text button:hover {
+            background: #aaa;
+        }
+
+        .footer {
+            background: #eae7e7;
+            padding: 60px 80px 30px;
+            color: #111;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-left {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .footer-logo {
+            font-size: 30px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .logo-gradient {
+            color: #e91e63;
+            font-family: "Brush Script MT", cursive;
+            font-size: 32px;
+        }
+
+        .footer-left h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .social-icons a {
+            color: #111;
+            font-size: 18px;
+            margin-right: 12px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #e91e63;
+        }
+
+        .footer-links {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-links h4 {
+            font-size: 25px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links ul li {
+            font-size: 20px;
+            margin-bottom: 6px;
+            color: #333;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .footer-links ul li:hover {
+            color: #e91e63;
+        }
+
+        .footer-links p {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .live-chat-btn {
+            background: #fff;
+            border: 1px solid #000;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .live-chat-btn:hover {
+            background: #e91e63;
+            color: #fff;
+            border-color: #e91e63;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .footer-bottom a {
+            color: #111;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-bottom a:hover {
+            color: #e91e63;
+        }
+
+        @media (max-width: 768px) {
+            .footer {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo"><span>One</span> Event</div>
+        <nav>
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="venue.html">Venue</a></li>
+                <li><a href="suppliers.html">Suppliers</a></li>
+                <li><a href="media.html">Media</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact us.html">Contact Us</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Your Wedding, Your Way</h1>
+        <div class="search-bar">
+            <select id="category">
+                <option>Select Category</option>
+                <option>Venue</option>
+                <option>Catering</option>
+                <option>Photography</option>
+            </select>
+            <select id="location">
+                <option>Select Location</option>
+                <option>Chennai</option>
+                <option>Mumbai</option>
+                <option>Delhi</option>
+            </select>
+            <button id="searchBtn"> LIVE</button>
+        </div>
+    </section>
+
+    <!-- Additional Filters -->
+    <div class="filter-container">
+        <select id="guests">
+            <option>No. of Guests</option>
+            <option>50-100</option>
+            <option>100-200</option>
+            <option>200+</option>
+        </select>
+        <select id="venueType">
+            <option>Venue Type</option>
+            <option>Banquet Hall</option>
+            <option>Garden</option>
+            <option>Resort</option>
+        </select>
+        <select id="spacePref">
+            <option>Space Preference</option>
+            <option>Small</option>
+            <option>Medium</option>
+            <option>Large</option>
+        </select>
+        <select id="rating">
+            <option>Rating</option>
+            <option>4★ & above</option>
+            <option>3★ & above</option>
+        </select>
+        <button onclick="filterVenues()">Search</button>
+
+    </div>
+    <h1>Top Resorts</h1>
+    <div class="resort-grid" id="resortGrid"></div>
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    </head>
+
+    <body>
+
+        <section class="contact-section">
+            <img src="https://image.wedmegood.com/resized/720X/uploads/vendor_cover_pic/57452/a7464f4f-beb0-4510-a0bc-5b9d1c6a4bbd.jpg"
+                alt="Bride Image">
+            <div class="contact-text">
+                <h2>Yours Dreams, Our Dreams...</h2>
+                <p>We love to hear from our precious users. For any feedback or queries simply write in to us.</p>
+                <button id="viewBtn">View</button>
+            </div>
+        </section>
+        <!-- ======= Footer Section ======= -->
+        <footer class="footer">
+            <div class="footer-container">
+
+                <!-- Left Section -->
+                <div class="footer-left">
+                    <h2 class="footer-logo">
+                        <span class="logo-gradient">One</span> Event
+                    </h2>
+                    <h4>Social Media</h4>
+                    <div class="social-icons">
+                        <img src="social-media-5995266_960_720.webp" width="120px" height="120px">
+                    </div>
+                </div>
+
+                <!-- Middle Links -->
+                <div class="footer-links">
+                    <div>
+                        <h4>Venues</h4>
+                        <ul>
+                            <li>Chennai</li>
+                            <li>Mumbai</li>
+                            <li>Dubai</li>
+                            <li>Delhi</li>
+                            <li>Madurai</li>
+                            <li>Kanniyakumari</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4>Suppliers</h4>
+                        <ul>
+                            <li>Photographers</li>
+                            <li>Decorators</li>
+                            <li>Venues Planner</li>
+                            <li>Choreographers</li>
+                            <li>Designers</li>
+                            <li>Makeup Artists</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li>About Us</li>
+                            <li>Careers</li>
+                            <li>Contact Us</li>
+                            <li>Privacy Policy</li>
+                            <li>Terms & Conditions</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4>Newsletter</h4>
+                        <p>Subscribe To Get Latest<br>Media Updates</p>
+                        <a href="live.html">
+                            <button class="live-chat-btn">Live Chat</button></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Line -->
+            <div class="footer-bottom">
+                <p>Made with love by <a href="#">thecreation.design</a></p>
+            </div>
+        </footer>
+        <script>
+            function searchVenues() {
+                const category = document.getElementById("category").value;
+                const location = document.getElementById("location").value;
+                alert(`Searching for ${category} venues in ${location}`);
+            }
+
+            function filterVenues() {
+                const guests = document.getElementById("guests").value;
+                const venueType = document.getElementById("venueType").value;
+                const rating = document.getElementById("rating").value;
+                alert(`Filter applied: ${guests}, ${venueType}, ${rating}`);
+            }
+            const resorts = [
+                { name: "EC RESORT, Kanniyai Kumari", rating: 5, reviews: 22, guests: 500, image: "Party Suppleries/Party Suppliers and decorations/Rectangle 6.png" },
+                { name: "FGT RESORT, Madurai", rating: 5, reviews: 22, guests: 500, image: "Party Suppleries/Party Suppliers and decorations/Rectangle 6-1.png" },
+                { name: "LO RESORT, Madurai", rating: 5, reviews: 22, guests: 500, image: "Party Suppleries/Party Suppliers and decorations/Rectangle 6-2.png" },
+                { name: "REM RESORT, Mumbai", rating: 5, reviews: 22, guests: 500, image: "Party Suppleries/Party Suppliers and decorations/Rectangle 6-3.png" },
+                { name: "VBG RESORT, Mumbai", rating: 5, reviews: 22, guests: 500, image: "Party Suppleries/Party Suppliers and decorations/Rectangle 6-4.png" },
+                { name: "MNB RESORT, Dubai", rating: 5, reviews: 22, guests: 500, image: "Party Suppleries/Party Suppliers and decorations/Rectangle 6-5.png" },
+                { name: "LOE RESORT, Delhi", rating: 5, reviews: 22, guests: 500, image: "Party Suppleries/Party Suppliers and decorations/Rectangle 6-6.png" },
+                { name: "SIM RESORT, Chennai", rating: 5, reviews: 22, guests: 500, image: "Party Suppleries/Party Suppliers and decorations/Rectangle 6-7.png" },
+                { name: "SFF RESORT, Dubai", rating: 5, reviews: 22, guests: 500, image: "Party Suppleries/Party Suppliers and decorations/Rectangle 6-8.png" },
+                { name: "LOE RESORT, Delhi", rating: 5, reviews: 22, guests: 500, image: "Party Suppleries/Party Suppliers and decorations/Rectangle 6-9.png" },
+                { name: "SIM RESORT, Chennai", rating: 5, reviews: 22, guests: 500, image: "Party Suppleries/Party Suppliers and decorations/Rectangle 6-10.png" },
+                { name: "SFF RESORT, Dubai", rating: 5, reviews: 22, guests: 500, image: "https://www.oyorooms.com/blog/wp-content/uploads/2018/02/fe.jpg" }
+
+            ];
+
+
+            const resortGrid = document.getElementById("resortGrid");
+
+            resorts.forEach(resort => {
+                const card = document.createElement("div");
+                card.classList.add("card");
+
+                card.innerHTML = `
+        <div class="image-container">
+          <img src="${resort.image}" alt="${resort.name}">
+          <div class="explore">Explore</div>
+        </div>
+        <div class="card-content">
+          <h3>${resort.name}</h3>
+          <div class="stars">★★★★★ <span>${resort.rating}</span> (${resort.reviews})</div>
+          <div class="guests">Upto ${resort.guests} Guests</div>
+        </div>
+      `;
+                resortGrid.appendChild(card);
+            });
+            document.getElementById('viewBtn').addEventListener('click', function () {
+                alert("Viewing more details soon!");
+            });
+
+            document.getElementById('chatBtn').addEventListener('click', function () {
+                alert("Live chat coming soon!");
+            });
+        </script>
+
+    </body>
+
+</html>

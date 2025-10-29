@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Event</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #fff;
+            color: #333;
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 60px;
+            background: #fff;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e91e63;
+            font-family: "Brush Script MT", cursive;
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            margin: 0;
+            padding: 0;
+            font-size: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            font-weight: 700;
+            border-bottom: 2px solid #000;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 70vh;
+            background: url('Party Suppleries/image 14.png') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .suppliers-section {
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .suppliers-section h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            margin-top: 50px;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .categories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            padding: 50px 100px;
+            justify-items: center;
+        }
+
+        .category {
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category:hover {
+            transform: scale(1.05);
+        }
+
+        .category img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .category img:hover {
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-name {
+            margin-top: 15px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .categories-container {
+                padding: 30px;
+                gap: 20px;
+            }
+
+            .category img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .section-header a {
+            text-decoration: none;
+            color: #111;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .card-content h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .card-content p {
+            font-weight: 600;
+            color: #000;
+            margin: 0;
+        }
+
+        .rating {
+            margin-top: 5px;
+            color: #000;
+            font-size: 16px;
+        }
+
+        .stars {
+            color: #000;
+            letter-spacing: 2px;
+            margin-right: 6px;
+        }
+
+        .pagination {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .pagination button {
+            background: #fff;
+            border: 1px solid #ccc;
+            margin: 0 4px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .pagination button.active {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+        }
+
+        .pagination button:hover {
+            background: #111;
+            color: #fff;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                margin: 20px;
+            }
+
+            .card img {
+                height: 200px;
+            }
+        }
+
+        .contact-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            background: #f3f3f3;
+            padding: 40px;
+            border: 1px solid #ccc;
+            margin: 40px;
+        }
+
+        .contact-section img {
+            width: 300px;
+            height: 300px;
+            border-radius: 6px;
+        }
+
+        .contact-text h2 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .contact-text p {
+            font-size: 25px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .contact-text button {
+            background: #ccc;
+            border: none;
+            padding: 12px 40px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-text button:hover {
+            background: #aaa;
+        }
+
+        .footer {
+            background: #eae7e7;
+            padding: 60px 80px 30px;
+            color: #111;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-left {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .footer-logo {
+            font-size: 30px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .logo-gradient {
+            color: #e91e63;
+            font-family: "Brush Script MT", cursive;
+            font-size: 32px;
+        }
+
+        .footer-left h4 {
+            font-size: 25px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .social-icons a {
+            color: #111;
+            font-size: 20px;
+            margin-right: 12px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #e91e63;
+        }
+
+        .footer-links {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-links h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links ul li {
+            font-size: 20px;
+            margin-bottom: 6px;
+            color: #333;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .footer-links ul li:hover {
+            color: #e91e63;
+        }
+
+        .footer-links p {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .live-chat-btn {
+            background: #fff;
+            border: 1px solid #000;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .live-chat-btn:hover {
+            background: #e91e63;
+            color: #fff;
+            border-color: #e91e63;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .footer-bottom a {
+            color: #111;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-bottom a:hover {
+            color: #e91e63;
+        }
+
+        @media (max-width: 768px) {
+            .footer {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo"><span>One</span> Event</div>
+        <nav>
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="venue.html">Venue</a></li>
+                <li><a href="suppliers.html">Suppliers</a></li>
+                <li><a href="media.html">Media</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact us.html">Contact Us</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Your Wedding, Your Way</h1>
+
+        </div>
+    </section>
+    <h1>Suppliers Categories</h1>
+
+    <div class="categories-container" id="categories"></div>
+    <!-- Section 1 -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Popular Photographers / Videographers</h2>
+            <a href="#">View All (22)</a>
+        </div>
+        <div class="card-container" id="photoContainer"></div>
+        <div class="pagination" id="photoPagination"></div>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Trending Designers</h2>
+            <a href="#">View All (22)</a>
+        </div>
+        <div class="card-container" id="designerContainer"></div>
+        <div class="pagination" id="designerPagination"></div>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Trending Choreographers</h2>
+            <a href="#">View All (22)</a>
+        </div>
+        <div class="card-container" id="choreoContainer"></div>
+        <div class="pagination" id="choreoPagination"></div>
+    </section>
+    <section class="contact-section">
+        <img src="Party Suppleries/image 15 (2).png" alt="Bride Image">
+        <div class="contact-text">
+            <h2>Yours Dreams, Our Dreams...</h2>
+            <p>We love to hear from our precious users. For any feedback or queries simply write in to us.</p>
+            <button id="viewBtn">View</button>
+        </div>
+    </section>
+
+    <!-- ======= Footer Section ======= -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Left Section -->
+            <div class="footer-left">
+                <h2 class="footer-logo">
+                    <span class="logo-gradient">One</span> Event
+                </h2>
+                <h4>Social Media</h4>
+                <div class="social-icons">
+                    <img src="social-media-5995266_960_720.webp" width="120px" height="120px">
+                </div>
+            </div>
+
+            <!-- Middle Links -->
+            <div class="footer-links">
+                <div>
+                    <h4>Venues</h4>
+                    <ul>
+                        <li>Chennai</li>
+                        <li>Mumbai</li>
+                        <li>Dubai</li>
+                        <li>Delhi</li>
+                        <li>Madurai</li>
+                        <li>Kanniyakumari</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Suppliers</h4>
+                    <ul>
+                        <li>Photographers</li>
+                        <li>Decorators</li>
+                        <li>Venues Planner</li>
+                        <li>Choreographers</li>
+                        <li>Designers</li>
+                        <li>Makeup Artists</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li>About Us</li>
+                        <li>Careers</li>
+                        <li>Contact Us</li>
+                        <li>Privacy Policy</li>
+                        <li>Terms & Conditions</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Newsletter</h4>
+                    <p>Subscribe To Get Latest<br>Media Updates</p>
+                    <a href="live.html">
+                        <button class="live-chat-btn">Live Chat</button></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Line -->
+        <div class="footer-bottom">
+            <p>Made with love by <a href="#">thecreation.design</a></p>
+        </div>
+    </footer>
+    <script>
+        const categories = [
+            { name: "PHOTOGRAPHER / VIDEOGRAPHER", image: "https://images.shiksha.com/mediadata/images/articles/1568193656phpmWI2xq.jpeg" },
+            { name: "DECORATORS", image: "https://i.pinimg.com/236x/60/aa/5d/60aa5d8586d3a8cd9999fd99d50c2062.jpg" },
+            { name: "VENUE PLANNERS", image: "https://png.pngtree.com/thumb_back/fh260/background/20241210/pngtree-event-planners-organizing-a-decorated-venue-image_16759896.jpg" },
+            { name: "CHOREOGRAPHERS", image: "https://image.wedmegood.com/resized/720X/uploads/member/622577/1680278618_AMIT9676.jpg?crop=4,688,2038,1146" },
+            { name: "MAKEUP ARTIST", image: "https://nataliesetareh.com/wp-content/uploads/2016/02/NS-5-REASONS-WHY-TO-HIRE-A-PRO-MAKEUP-ARTIST.png" },
+            { name: "BAR SERVICES", image: "https://cdn.prod.website-files.com/5fea464046c23a744ce9b94f/64ed0ed36d4fd3efd58cdaa0_123889357_m_normal_none%20(1).jpg" },
+            { name: "DESIGNERS", image: "https://d150u0abw3r906.cloudfront.net/wp-content/uploads/2022/07/image2-4.png" },
+        ];
+
+        // Inject categories dynamically
+        const container = document.getElementById("categories");
+        categories.forEach(cat => {
+            const div = document.createElement("div");
+            div.classList.add("category");
+            div.innerHTML = `
+        <img src="${cat.image}" alt="${cat.name}">
+        <div class="category-name">${cat.name}</div>
+      `;
+            container.appendChild(div);
+        });
+        // ----- Data -----
+        const photographers = [
+            { name: "UIO Viedos", city: "Chennai", rating: 5, reviews: 22, img: "https://content.jdmagicbox.com/comp/tirupur/g7/9999px421.x421.171205122246.q7g7/catalogue/yuktha-studios-samundipuram-tirupur-wedding-photographers-4xz5q3xbn5.jpg" },
+            { name: "QWE Viedos", city: "Chennai", rating: 5, reviews: 22, img: "https://px-web-images8.pixpa.com/xCpAipCkpmtuA2hJX7FBAAEDfsfqcHwxhJZ6znRKLvQ/rs:fit:1200:0/q:80/aHR0cHM6Ly9waXhwYWNvbS1pbWcucGl4cGEuY29tL2NvbS9hcnRpY2xlcy8xNTE1MTM1NjcyLXNodXR0ZXJzdG9ja18yODQ1ODE2NDkuanBn" },
+            { name: "XYZ Viedos", city: "Chennai", rating: 5, reviews: 22, img: "https://media.istockphoto.com/id/1362890629/photo/artistic-young-photographer-smiling-in-her-office.jpg?s=612x612&w=0&k=20&c=vM6OGrWROF4xVTcPnh8o9Plbk-QEbf0p7LE-O-FqW-4=" },
+            { name: "ABC Viedos", city: "Chennai", rating: 5, reviews: 22, img: "https://i0.wp.com/digital-photography-school.com/wp-content/uploads/2021/03/amateur-vs-professional-photographer-1-1.jpg?fit=1500%2C1000&ssl=1" }
+
+        ];
+
+        const designers = [
+            { name: "RTY Designers", city: "Chennai", rating: 5, reviews: 22, img: "Party Suppleries/Party Suppliers and decorations (2)/Rectangle 6.png" },
+            { name: "WER Designers", city: "Chennai", rating: 5, reviews: 22, img: "Party Suppleries/Party Suppliers and decorations (2)/Rectangle 6-1.png" },
+            { name: "SDF Designers", city: "Chennai", rating: 5, reviews: 22, img: "Party Suppleries/Party Suppliers and decorations (2)/Rectangle 6-2.png" },
+            { name: "ASV Designers", city: "Chennai", rating: 5, reviews: 22, img: "Party Suppleries/Party Suppliers and decorations (2)/Rectangle 6-3.png" }
+        ]
+
+        const choreographers = [
+            { name: "RDC Choreo", city: "Chennai", rating: 5, reviews: 22, img: "Party Suppleries/Party Suppliers and decorations (1)/Rectangle 6.png" },
+            { name: "LMN Dance", city: "Chennai", rating: 5, reviews: 22, img: "Party Suppleries/Party Suppliers and decorations (1)/Rectangle 6-1.png" },
+            { name: "OPQ Moves", city: "Chennai", rating: 5, reviews: 22, img: "Party Suppleries/Party Suppliers and decorations (1)/Rectangle 6-2.png" },
+            { name: "ZXC Beats", city: "Chennai", rating: 5, reviews: 22, img: "Party Suppleries/Party Suppliers and decorations (1)/Rectangle 6-3.png" }
+
+        ];
+
+        const itemsPerPage = 4;
+
+        function renderSection(data, containerId, paginationId) {
+            let currentPage = 1;
+
+            function displayCards(page) {
+                const container = document.getElementById(containerId);
+                container.innerHTML = "";
+
+                const start = (page - 1) * itemsPerPage;
+                const end = start + itemsPerPage;
+                const paginatedItems = data.slice(start, end);
+
+                paginatedItems.forEach(item => {
+                    const card = document.createElement("div");
+                    card.classList.add("card");
+                    card.innerHTML = `
+            <img src="${item.img}" alt="${item.name}">
+            <div class="card-content">
+              <h3>${item.name}</h3>
+              <p>${item.city}</p>
+              <div class="rating">
+                <span class="stars">★★★★★</span> ${item.rating} <span style="color:#888;">(${item.reviews})</span>
+              </div>
+            </div>
+          `;
+                    container.appendChild(card);
+                });
+            }
+
+            function setupPagination() {
+                const totalPages = Math.ceil(data.length / itemsPerPage);
+                const pagination = document.getElementById(paginationId);
+                pagination.innerHTML = "";
+
+                for (let i = 1; i <= totalPages; i++) {
+                    const btn = document.createElement("button");
+                    btn.textContent = i;
+                    btn.classList.toggle("active", i === currentPage);
+                    btn.addEventListener("click", () => {
+                        currentPage = i;
+                        displayCards(currentPage);
+                        setupPagination();
+                    });
+                    pagination.appendChild(btn);
+                }
+            }
+
+            displayCards(currentPage);
+            setupPagination();
+        }
+
+        renderSection(photographers, "photoContainer", "photoPagination");
+        renderSection(designers, "designerContainer", "designerPagination");
+        renderSection(choreographers, "choreoContainer", "choreoPagination");
+    </script>
+
+</body>
+
+</html>

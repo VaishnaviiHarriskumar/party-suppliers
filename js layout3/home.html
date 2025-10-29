@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Event</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #fff;
+            color: #333;
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 60px;
+            background: #fff;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e91e63;
+            font-family: "Brush Script MT", cursive;
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            margin: 0;
+            padding: 0;
+            font-size: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            font-weight: 700;
+            border-bottom: 2px solid #000;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 70vh;
+            background: url('Party Suppleries/Rectangle 17.png') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 20px;
+            border-radius: 10px;
+        }
+
+        select,
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        select {
+            background: #f8f8f8;
+            width: 200px;
+        }
+
+        button {
+            background: #bfbfbf;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            width: 140px;
+        }
+
+        button:hover {
+            background: #9c9c9c;
+        }
+
+        /* Category Section */
+        .categories {
+            padding: 50px 80px;
+        }
+
+        .categories h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .category-card p {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            color: white;
+            font-weight: 600;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .view-all {
+            text-align: right;
+            margin-top: 15px;
+            font-weight: 500;
+            color: #000;
+            cursor: pointer;
+        }
+
+        /* Popular Venue Section */
+        .popular-venue {
+            padding: 50px 80px;
+            background: #fff;
+        }
+
+        .venue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .venue-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .venue-header .view-all {
+            font-size: 16px;
+            color: #000;
+            cursor: pointer;
+        }
+
+        .venue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .venue-card {
+            text-align: center;
+        }
+
+        .venue-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .venue-card img:hover {
+            transform: scale(1.05);
+        }
+
+        .venue-card p {
+            font-weight: 600;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        /* Pagination Bar Styling */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: 25px 0;
+        }
+
+        .pagination button {
+            border: 1px solid #ccc;
+            background: #fff;
+            color: #333;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pagination button:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        .pagination .page.active {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+        }
+
+        .nav-btn {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Yours Dreams Section */
+        .dreams-section {
+            padding: 60px 80px;
+            display: flex;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .dreams-card {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            border: 1px solid #ccc;
+            padding: 40px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .dreams-card img {
+            width: 350px;
+            height: 350px;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        .dreams-text {
+            flex: 1;
+        }
+
+        .dreams-text h2 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .dreams-text p {
+            font-size: 25px;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .view-btn {
+            background: #bfbfbf;
+            color: #000;
+            border: none;
+            padding: 10px 30px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .view-btn:hover {
+            background: #9c9c9c;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .view-all {
+            font-size: 16px;
+            color: #000;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .view-all:hover {
+            color: #e91e63;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-title {
+            padding: 12px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            align-self: flex-start;
+        }
+
+        .review-container {
+            position: relative;
+            max-width: 700px;
+            width: 100%;
+
+            text-align: center;
+        }
+
+        .review-card {
+            background: #f9f9f9;
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+
+        }
+
+        .review-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-top: -60px;
+            border: 4px solid #fff;
+        }
+
+        .review-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .review-text {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .arrow:hover {
+            background: #e91e63;
+            color: #fff;
+        }
+
+        .arrow.left {
+            left: -20px;
+        }
+
+        .arrow.right {
+            right: -20px;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #ccc;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: #111;
+        }
+
+        @media (max-width: 600px) {
+            .review-card {
+                padding: 30px 20px;
+            }
+
+            .arrow.left {
+                left: 0;
+            }
+
+            .arrow.right {
+                right: 0;
+            }
+        }
+
+        .footer {
+            background: #eae7e7;
+            padding: 60px 80px 30px;
+            color: #111;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-left {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .footer-logo {
+            font-size: 30px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .logo-gradient {
+            color: #e91e63;
+            font-family: "Brush Script MT", cursive;
+            font-size: 32px;
+        }
+
+        .footer-left h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .social-icons a {
+            color: #111;
+            font-size: 18px;
+            margin-right: 12px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #e91e63;
+        }
+
+        .footer-links {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-links h4 {
+            font-size: 25px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links ul li {
+            font-size: 20px;
+            margin-bottom: 6px;
+            color: #333;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .footer-links ul li:hover {
+            color: #e91e63;
+        }
+
+        .footer-links p {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .live-chat-btn {
+            background: #fff;
+            border: 1px solid #000;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .live-chat-btn:hover {
+            background: #e91e63;
+            color: #fff;
+            border-color: #e91e63;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 18px;
+            color: #555;
+        }
+
+        .footer-bottom a {
+            color: #111;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-bottom a:hover {
+            color: #e91e63;
+        }
+
+        @media (max-width: 768px) {
+            .footer {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo"><span>One</span> Event</div>
+        <nav>
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="venue.html">Venue</a></li>
+                <li><a href="suppliers.html">Suppliers</a></li>
+                <li><a href="media.html">Media</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact us.html">Contact Us</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Your Wedding, Your Way</h1>
+        <div class="search-bar">
+            <select id="category">
+                <option>Select Category</option>
+                <option>Venue</option>
+                <option>Catering</option>
+                <option>Photography</option>
+                <option>Desgination Wedding</option>
+                <option>Outdoor</option>
+
+            </select>
+            <select id="location">
+                <option>Select Location</option>
+                <option>Chennai</option>
+                <option>Mumbai</option>
+                <option>Delhi</option>
+                <option>Madurai</option>
+                <option>coimbatore</option>
+                <option>Trichy</option>
+                <option>Kanniyakumari</option>
+            </select>
+            <button id="searchBtn"> LIVE</button>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <h2>Browse By Category</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="Party Suppleries/image 1.png" alt="">
+                <p>Destination Wedding</p>
+            </div>
+            <div class="category-card">
+                <img src="Party Suppleries/image 2.png" alt="">
+                <p>Honeymoon & Travel Wedding</p>
+            </div>
+            <div class="category-card">
+                <img src="Party Suppleries/image 3.png" alt="">
+                <p>Videographers Wedding</p>
+            </div>
+            <div class="category-card">
+                <img src="https://hips.hearstapps.com/hmg-prod/images/fihfotografie-diipa-oleg-day3-511-1549635797.jpg"
+                    alt="">
+                <p>Celebrant</p>
+            </div>
+        </div>
+        <div class="view-all">View All (10)</div>
+    </section>
+
+    <!-- Pagination Bar -->
+    <div class="pagination">
+        <button id="prevBtn" class="nav-btn">&laquo;</button>
+        <button class="page active">1</button>
+        <button class="page">2</button>
+        <button class="page">3</button>
+        <button id="nextBtn" class="nav-btn">&raquo;</button>
+    </div>
+    <!-- Popular Venue Section -->
+    <section class="popular-venue">
+        <div class="venue-header">
+            <h2>Popular Venue</h2>
+            <span class="view-all">View All (1000)</span>
+        </div>
+
+        <div class="venue-grid">
+            <div class="venue-card">
+                <img src="Party Suppleries/Rectangle 9 (3).png" alt="Celebrant">
+                <p>CELEBRANT</p>
+            </div>
+            <div class="venue-card">
+                <img src="Party Suppleries/image 2 (1).png" alt="Makeup Artist">
+                <p>MAKEUP ARTIST</p>
+            </div>
+            <div class="venue-card">
+                <img src="Party Suppleries/Party Suppliers and decorations/Rectangle 6-5.png" alt="Wedding Venue">
+                <p>WEDDING VENUE</p>
+            </div>
+            <div class="venue-card">
+                <img src="Party Suppleries/image 19 (1).png" alt="Decorators">
+                <p>DECORATORS</p>
+            </div>
+        </div>
+
+        <!-- Pagination Bar -->
+        <div class="pagination">
+            <button id="prevBtn" class="nav-btn">&laquo;</button>
+            <button class="page active">1</button>
+            <button class="page">2</button>
+            <button class="page">3</button>
+            <button id="nextBtn" class="nav-btn">&raquo;</button>
+        </div>
+        <!-- Photography Section -->
+        <section class="dreams-section">
+            <div class="dreams-card">
+                <img src="Party Suppleries/image 18 (1).png" alt="Wedding Photography">
+                <div class="dreams-text">
+                    <h2>Yours Dreams, Our Dreams...</h2>
+                    <p>The "best" wedding photography style is subjective and depends on the couple’s preferences.</p>
+                    <button class="view-btn">View</button>
+                </div>
+            </div>
+        </section>
+        <div class="section-header">
+            <h2>Featured Videos</h2>
+            <a href="#" class="view-all">View All (50)</a>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+
+        <h2>Reviews</h2>
+
+        <div class="review-container">
+            <div class="arrow left" id="prev">&#10094;</div>
+            <div class="arrow right" id="next">&#10095;</div>
+
+            <div class="review-card" id="reviewCard">
+                <img id="reviewImg" src="" alt="Reviewer">
+                <div class="review-name" id="reviewName"></div>
+                <div class="review-text" id="reviewText"></div>
+            </div>
+
+            <div class="dots" id="dots"></div>
+        </div>
+    </section>
+    <!-- ======= Footer Section ======= -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Left Section -->
+            <div class="footer-left">
+                <h2 class="footer-logo">
+                    <span class="logo-gradient">One</span> Event
+                </h2>
+                <h4>Social Media</h4>
+                <div class="social-icons">
+                    <img src="social-media-5995266_960_720.webp" width="120px" height="120px">
+                </div>
+            </div>
+
+            <!-- Middle Links -->
+            <div class="footer-links">
+                <div>
+                    <h4>Venues</h4>
+                    <ul>
+                        <li>Chennai</li>
+                        <li>Mumbai</li>
+                        <li>Dubai</li>
+                        <li>Delhi</li>
+                        <li>Madurai</li>
+                        <li>Kanniyakumari</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Suppliers</h4>
+                    <ul>
+                        <li>Photographers</li>
+                        <li>Decorators</li>
+                        <li>Venues Planner</li>
+                        <li>Choreographers</li>
+                        <li>Designers</li>
+                        <li>Makeup Artists</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li>About Us</li>
+                        <li>Careers</li>
+                        <li>Contact Us</li>
+                        <li>Privacy Policy</li>
+                        <li>Terms & Conditions</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Newsletter</h4>
+                    <p>Subscribe To Get Latest<br>Media Updates</p>
+                    <a href="live.html">
+                        <button class="live-chat-btn">Live Chat</button></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Line -->
+        <div class="footer-bottom">
+            <p>Made with love by <a href="#">thecreation.design</a></p>
+        </div>
+    </footer>
+
+    <!-- FontAwesome Icons -->
+    <script src="https://kit.fontawesome.com/a2d9a66a59.js" crossorigin="anonymous"></script>
+    <script>
+        document.getElementById('searchBtn').addEventListener('click', function () {
+            const category = document.getElementById('category').value;
+            const location = document.getElementById('location').value;
+            if (category === "Select Category" || location === "Select Location") {
+                alert("Please select both category and location.");
+            } else {
+                alert(`Searching for ${category} in ${location}...`);
+            }
+        });
+
+        const pages = document.querySelectorAll('.pagination .page');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentPage = 1;
+
+        function updatePagination() {
+            pages.forEach((btn, index) => {
+                btn.classList.toggle('active', index + 1 === currentPage);
+            });
+        }
+
+        pages.forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                currentPage = index + 1;
+                updatePagination();
+            });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                updatePagination();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < pages.length) {
+                currentPage++;
+                updatePagination();
+            }
+        });
+
+        document.querySelector('.view-btn').addEventListener('click', () => {
+            alert("Redirecting to photography section...");
+        });
+        // Video data (You can replace image URLs and titles)
+        const videos = [
+            { title: "Wedding Viedo", img: "Party Suppleries/Rectangle 9.png" },
+            { title: "Viedo", img: "https://getethnic.com/wp-content/uploads/2025/01/Indian-Wedding-Trends-2025-1.webp" },
+            { title: "Viedo", img: "https://www.theknot.com/tk-media/images/0ea40080-a96d-4aff-ad5d-58db5ae8a728" },
+            { title: "Viedo", img: "https://image.wedmegood.com/resized/450X/uploads/project/52795/1558548767_ANAS0929.jpg" },
+
+            { title: "afgg", img: "Party Suppleries/Rectangle 9 (1).png" },
+            { title: "ghhhj", img: "https://i.pinimg.com/474x/20/a8/02/20a802cbad3f90faed0880322f40b072.jpg" },
+            { title: "jjjjkk", img: "Party Suppleries/Rectangle 9 (2).png" },
+            { title: "jjikk", img: "Party Suppleries/Rectangle 9 (3).png" }
+        ];
+
+        const grid = document.getElementById("videoGrid");
+
+        videos.forEach(video => {
+            const card = document.createElement("div");
+            card.className = "video-card";
+            card.innerHTML = `
+        <img src="${video.img}" alt="${video.title}">
+        <div class="video-title">${video.title}</div>
+      `;
+            grid.appendChild(card);
+        });
+        const reviews = [
+            {
+                name: "John",
+                text: "Aihole is one of the least explored architectural treasures in Karnataka, offering a wedding experience like no other amidst ancient temples and carvings.",
+                img: "https://randomuser.me/api/portraits/men/32.jpg"
+            },
+            {
+                name: "Celin",
+                text: "Aihole is one of the least explored architectural treasures in Karnataka, offering a wedding experience like no other amidst ancient temples and carvings.",
+                img: "https://randomuser.me/api/portraits/women/44.jpg"
+            },
+            {
+                name: "Amala",
+                text: "Aihole is one of the least explored architectural treasures in Karnataka, offering a wedding experience like no other amidst ancient temples and carvings.",
+                img: "https://randomuser.me/api/portraits/women/55.jpg"
+            }
+        ];
+
+        const reviewImg = document.getElementById("reviewImg");
+        const reviewName = document.getElementById("reviewName");
+        const reviewText = document.getElementById("reviewText");
+        const dotsContainer = document.getElementById("dots");
+
+        let current = 0;
+
+        // Create dots
+        reviews.forEach((_, index) => {
+            const dot = document.createElement("div");
+            dot.classList.add("dot");
+            if (index === 0) dot.classList.add("active");
+            dot.addEventListener("click", () => showReview(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll(".dot");
+
+        function showReview(index) {
+            current = index;
+            reviewImg.src = reviews[index].img;
+            reviewName.textContent = reviews[index].name;
+            reviewText.textContent = reviews[index].text;
+
+            dots.forEach(dot => dot.classList.remove("active"));
+            dots[index].classList.add("active");
+        }
+
+        document.getElementById("next").addEventListener("click", () => {
+            current = (current + 1) % reviews.length;
+            showReview(current);
+        });
+
+        document.getElementById("prev").addEventListener("click", () => {
+            current = (current - 1 + reviews.length) % reviews.length;
+            showReview(current);
+        });
+
+        // Initial review
+        showReview(current);
+    </script>
+
+</body>
+
+</html>

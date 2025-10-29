@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Event | Chat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fefef8;
+            color: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 70px;
+            margin-bottom: 40px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo span:first-child {
+            background: linear-gradient(90deg, #6b4bff, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 90px;
+        }
+
+        .logo span:last-child {
+            display: block;
+            font-size: 70px;
+            font-weight: 800;
+            color: #000;
+            letter-spacing: 1px;
+        }
+
+        .chat-btn {
+            background-color: #25d366;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .chat-btn:hover {
+            background-color: #1eb35c;
+        }
+
+        .bottom-text {
+            margin-top: 30px;
+            font-size: 15px;
+            color: #000;
+        }
+
+        .bottom-text a {
+            color: #25d366;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .bottom-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Logo -->
+    <div class="logo">
+        <span>One</span>
+        <span>Event</span>
+    </div>
+
+    <!-- Button -->
+    <button class="chat-btn" onclick="continueChat()">Continue With Chat</button>
+
+    <!-- Bottom Text -->
+    <div class="bottom-text">
+        Don’t have WhatsApp yet?
+        <a href="#">Download</a>
+    </div>
+
+    <script>
+        function continueChat() {
+            alert("Redirecting to chat... 💬");
+            // Example redirect (you can replace this with your chat page link)
+            // window.location.href = "chat.html";
+        }
+    </script>
+
+</body>
+
+</html>
